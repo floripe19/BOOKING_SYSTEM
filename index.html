@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrip — School Tour Booking System</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="12" fill="#1A3C5E"/>
+            <path d="M24 8L8 18v4h4v14h8v-8h8v8h8V22h4v-4L24 8z" fill="#F0C040"/>
+            <path d="M18 30v6h12v-6" stroke="#fff" stroke-width="1.5" fill="none"/>
+            <circle cx="24" cy="18" r="3" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">EduTrip</span>
+          <span class="logo-sub">School Tour Management</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#schedules" class="nav-link">Schedules</a>
+        <a href="#about" class="nav-link">About</a>
+        <button class="btn-admin-login" onclick="showPage('page-admin-login')">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Official Booking Platform</p>
+      <h1 class="hero-title">Plan Your<br/><em>Educational Tour</em></h1>
+      <p class="hero-desc">Reserve your school trip seamlessly. Check available dates, book your schedule, and manage your journey — all in one place.</p>
+      <button class="btn-primary hero-cta" onclick="showPage('page-booking')">
+        <span>Add Booking</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="hero-illustration">
+      <div class="bus-card">
+        <div class="bus-icon">🚌</div>
+        <div class="bus-info">
+          <span class="bus-label">Available Buses</span>
+          <span class="bus-count" id="hero-bus-count">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="schedules-section" id="schedules">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Available Schedules</h2>
+        <p class="section-desc">Current open booking slots for school tours</p>
+      </div>
+      <div class="schedule-grid" id="schedule-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading schedules…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Ready to book your tour?</h2>
+        <p>Fill in your details and submit a request. Our team will confirm within 3 days.</p>
+      </div>
+      <button class="btn-primary" onclick="showPage('page-booking')">
+        <span>Add Booking</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-main">EduTrip</span>
+        <span>School Tour Booking System</span>
+      </div>
+      <p class="footer-note">For school-authorized tours only. All bookings are subject to admin approval.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== BOOKING PAGE ========== -->
+<div id="page-booking" class="page">
+  <div class="page-nav">
+    <button class="btn-back" onclick="showPage('page-home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Home
+    </button>
+    <div class="logo-block small">
+      <span class="logo-main">EduTrip</span>
+    </div>
+  </div>
+
+  <div class="booking-layout">
+    <div class="booking-sidebar">
+      <h2>New Booking</h2>
+      <p>Fill in your group's information and add your schedule slots below.</p>
+      <div class="sidebar-steps">
+        <div class="step active" id="step-1-indicator">
+          <span class="step-num">1</span>
+          <span>Group Info</span>
+        </div>
+        <div class="step" id="step-2-indicator">
+          <span class="step-num">2</span>
+          <span>Schedules</span>
+        </div>
+        <div class="step" id="step-3-indicator">
+          <span class="step-num">3</span>
+          <span>Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-main">
+      <!-- STEP 1: Group Info -->
+      <div id="booking-step-1" class="booking-step active">
+        <div class="step-header">
+          <span class="step-badge">Step 1 of 3</span>
+          <h3>Group Information</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Full Name / Group Representative <span class="req">*</span></label>
+            <input type="text" id="b-name" placeholder="e.g. Maria Santos" />
+          </div>
+          <div class="form-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <input type="tel" id="b-contact" placeholder="+63 9XX XXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="b-email" placeholder="email@school.edu.ph" />
+          </div>
+          <div class="form-group">
+            <label>Course & Year <span class="req">*</span></label>
+            <input type="text" id="b-course-year" placeholder="e.g. BS Education, 3rd Year" />
+          </div>
+          <div class="form-group">
+            <label>Number of Students <span class="req">*</span></label>
+            <input type="number" id="b-students" min="1" max="500" placeholder="e.g. 45" />
+          </div>
+          <div class="form-group full">
+            <label>Subject / Course Program <span class="req">*</span></label>
+            <input type="text" id="b-subject" placeholder="e.g. Environmental Science Field Study" />
+          </div>
+          <div class="form-group full">
+            <label>Instructor / Faculty In-Charge <span class="req">*</span></label>
+            <input type="text" id="b-instructor" placeholder="e.g. Prof. Juan dela Cruz" />
+          </div>
+          <div class="form-group full">
+            <label>Reason for Tour <span class="req">*</span></label>
+            <textarea id="b-reason" rows="3" placeholder="Briefly describe the educational purpose of this tour…"></textarea>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button class="btn-primary" onclick="goToStep2()">Continue to Schedules →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Schedules -->
+      <div id="booking-step-2" class="booking-step">
+        <div class="step-header">
+          <span class="step-badge">Step 2 of 3</span>
+          <h3>Trip Schedules</h3>
+          <p class="step-note">You may add 1 to 3 schedule slots for this booking.</p>
+        </div>
+        <div id="schedules-container"></div>
+        <button class="btn-add-schedule" id="btn-add-sched" onclick="addScheduleSlot()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add Another Schedule
+        </button>
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="goToStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goToStep3()">Review Booking →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Review -->
+      <div id="booking-step-3" class="booking-step">
+        <div class="step-header">
+          <span class="step-badge">Step 3 of 3</span>
+          <h3>Review & Submit</h3>
+        </div>
+        <div id="review-content" class="review-box"></div>
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="goToStep(2)">← Back</button>
+          <button class="btn-primary" id="btn-submit" onclick="submitBooking()">Submit Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SUCCESS PAGE ========== -->
+<div id="page-success" class="page">
+  <div class="success-wrap">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>BOOKING COMPLETE!</h2>
+      <p class="success-note">
+        PLEASE CHECK YOUR EMAIL FOR <strong>3 CONSECUTIVE DAYS</strong> FOR THE UPDATE OF YOUR BOOKING.<br/>
+        BEYOND 3 DAYS WITHOUT UPDATE WILL BE CONSIDERED <strong>DENIED BOOKING REQUEST</strong>.
+      </p>
+      <div class="token-box">
+        <p class="token-label">Your Booking Token</p>
+        <p class="token-value" id="booking-token">—</p>
+        <p class="token-hint">Save this token to check your booking status.</p>
+      </div>
+      <div class="success-actions">
+        <button class="btn-ghost" onclick="showStatusChecker()">Check Status</button>
+        <button class="btn-primary" onclick="showPage('page-home')">Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STATUS CHECK PAGE ========== -->
+<div id="page-status" class="page">
+  <div class="page-nav">
+    <button class="btn-back" onclick="showPage('page-home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Home
+    </button>
+    <span class="logo-main">EduTrip</span>
+  </div>
+  <div class="status-wrap">
+    <div class="status-card">
+      <h2>Check Booking Status</h2>
+      <p>Enter your booking token to view the current status of your request.</p>
+      <div class="form-group" style="margin:1.5rem 0">
+        <label>Booking Token</label>
+        <input type="text" id="status-token-input" placeholder="e.g. EDU-XXXXXXXX" />
+      </div>
+      <button class="btn-primary" onclick="checkStatus()">Check Status</button>
+      <div id="status-result" class="status-result hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN LOGIN ========== -->
+<div id="page-admin-login" class="page">
+  <div class="admin-auth-wrap">
+    <div class="admin-auth-card">
+      <div class="logo-block" style="justify-content:center;margin-bottom:2rem">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1A3C5E"/><path d="M24 8L8 18v4h4v14h8v-8h8v8h8V22h4v-4L24 8z" fill="#F0C040"/><circle cx="24" cy="18" r="3" fill="#fff"/></svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">EduTrip</span>
+          <span class="logo-sub">Admin Portal</span>
+        </div>
+      </div>
+      <h2>Admin Sign In</h2>
+      <p>Access restricted to authorized personnel only.</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="admin-email" placeholder="admin@school.edu.ph"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-password" placeholder="••••••••"/>
+      </div>
+      <div id="admin-login-error" class="error-msg hidden"></div>
+      <button class="btn-primary full-width" onclick="adminLogin()">Sign In</button>
+      <div class="auth-divider"><span>or</span></div>
+      <button class="btn-ghost full-width" onclick="showPage('page-admin-signup')">Create Admin Account</button>
+      <button class="btn-text" onclick="showPage('page-home')">← Return to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SIGNUP ========== -->
+<div id="page-admin-signup" class="page">
+  <div class="admin-auth-wrap">
+    <div class="admin-auth-card">
+      <h2>Create Admin Account</h2>
+      <p>Register as an authorized EduTrip administrator.</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signup-email" placeholder="admin@school.edu.ph"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="Min. 8 characters"/>
+      </div>
+      <div id="admin-signup-error" class="error-msg hidden"></div>
+      <button class="btn-primary full-width" onclick="adminSignup()">Create Account</button>
+      <button class="btn-text" onclick="showPage('page-admin-login')">← Back to Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN DASHBOARD ========== -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="logo-block small" style="padding:1.5rem 1rem 2rem">
+        <span class="logo-main">EduTrip</span>
+        <span class="logo-sub" style="color:#94a3b8">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-link active" onclick="showAdminTab('bookings')" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Bookings
+        </a>
+        <a class="admin-nav-link" onclick="showAdminTab('schedules')" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Schedules
+        </a>
+        <a class="admin-nav-link" onclick="showAdminTab('buses')" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 20v2M8 20v2M2 13h20M7 7V5a2 2 0 014 0v2M13 7V5a2 2 0 014 0v2"/></svg>
+          Buses & Drivers
+        </a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <span id="admin-user-label" class="admin-user"></span>
+        <button class="btn-text" onclick="adminLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-content">
+      <!-- BOOKINGS TAB -->
+      <div id="admin-tab-bookings" class="admin-tab active">
+        <div class="admin-tab-header">
+          <h2>Booking Requests</h2>
+          <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterBookings('all', this)">All</button>
+            <button class="filter-btn" onclick="filterBookings('pending', this)">Pending</button>
+            <button class="filter-btn" onclick="filterBookings('accepted', this)">Accepted</button>
+            <button class="filter-btn" onclick="filterBookings('declined', this)">Declined</button>
+          </div>
+        </div>
+        <div id="bookings-list" class="bookings-list">
+          <div class="loading-state"><div class="spinner"></div><p>Loading bookings…</p></div>
+        </div>
+      </div>
+
+      <!-- SCHEDULES TAB -->
+      <div id="admin-tab-schedules" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2>Manage Schedules</h2>
+          <button class="btn-primary small" onclick="openAddScheduleModal()">+ Add Schedule</button>
+        </div>
+        <div id="admin-schedules-list" class="schedules-admin-list">
+          <div class="loading-state"><div class="spinner"></div><p>Loading…</p></div>
+        </div>
+      </div>
+
+      <!-- BUSES TAB -->
+      <div id="admin-tab-buses" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2>Buses & Drivers</h2>
+          <button class="btn-primary small" onclick="openAddBusModal()">+ Add Bus</button>
+        </div>
+        <div id="admin-buses-list" class="buses-list">
+          <div class="loading-state"><div class="spinner"></div><p>Loading…</p></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ========== MODALS ========== -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- BOOKING DETAIL MODAL (admin) -->
+<div id="modal-booking-detail" class="modal-overlay hidden">
+  <div class="modal-box wide" onclick="event.stopPropagation()">
+    <div id="booking-detail-content"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
